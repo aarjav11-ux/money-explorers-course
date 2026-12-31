@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Money Explorers: a money course for ages 7 to 9</title>
+<meta name="description" content="A free money course for children aged 7 to 9: short YouTube videos in order, small activities with rupees, and a test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d14);--ink:light-dark(#12301f,#e6f4ea);--soft:light-dark(#e2f2e5,#15301f);--hero:light-dark(#7cc48c,#23693c);--hi:light-dark(#12301f,#fff);--sub:light-dark(#47624f,#abcbb4);--line:light-dark(#c5dfcb,#2a4d36);--acc:#2a8049;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{background:var(--hero);color:var(--hi)}
+header p{font-size:17px;max-width:60ch;margin-top:14px}
+.steps{display:flex;align-items:flex-end;gap:4px;margin-top:28px}
+.steps a{flex:1;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:4px 4px 0 0;min-height:44px}
+.steps a.done{background:var(--sun)!important;color:#3a0f1c!important}
+.lv{display:grid;gap:4px;border-top:4px solid var(--hi);padding-top:8px;font-weight:600;font-size:15px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+select{font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink)}
+#prog{margin-left:auto;font-weight:600}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:20px 48px}
+.unit>div:first-child{align-self:start}
+.unit>div p{margin-top:10px;color:var(--sub)}
+section:nth-of-type(even){background:var(--soft)}
+.tag{display:inline-block;background:var(--sun);color:#3a0f1c;font-weight:700;font-size:14px;padding:2px 10px;border-radius:4px;margin-bottom:12px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) 280px;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0;padding-top:0}
+li label{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;margin-top:-8px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.note{margin-top:4px}.meta{font-size:14px;color:var(--sub);margin-top:6px;overflow-wrap:anywhere}
+.media{justify-self:end;width:280px}.media.v{width:170px}
+.box{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}.v .box{aspect-ratio:9/16}
+.box img,.box iframe,.play{position:absolute;inset:0;width:100%;height:100%;border:0}.box img{object-fit:cover}
+.play{background:none;cursor:pointer;padding:0}
+.play i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--sun)}
+.play i::after{content:"";position:absolute;left:23px;top:18px;border:12px solid transparent;border-left:19px solid #3a0f1c;border-right:0}
+.play:hover i{background:#fff}.play b{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font:600 13px Figtree,system-ui,sans-serif;padding:2px 6px;border-radius:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ctl button{flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ctl button:hover{border-color:var(--ink)}.ctl [aria-pressed=true]{background:var(--sun);color:#3a0f1c;border-color:var(--sun)}
+li .media{scroll-margin:90px 0 16px}
+li.on .media{grid-column:2/-1;justify-self:start;width:100%}li.on .media.v{width:min(100%,340px,calc((100vh - 190px)*9/16))}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}header :focus-visible{outline-color:var(--sun)}
+#back{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;max-width:calc(100vw - 32px);min-height:48px;padding:0 20px;border:2px solid #3a0f1c;border-radius:24px;background:var(--sun);color:#3a0f1c;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px #0006}
+#back:hover{background:#fff}
+.ctl .wa{flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid #1a7f4b;border-radius:6px;background:#1a7f4b;color:#fff;font:600 15px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}.ctl .wa:hover{background:#12613a}.ctl svg{width:18px;height:18px;fill:currentColor;flex:none}
+#end{border-top:4px solid var(--sun)}#end p{margin-top:8px}.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 24px;border-radius:6px;background:var(--sun);color:#3a0f1c;font-weight:700;text-decoration:none}.cta:hover{background:#fff}
+[hidden]{display:none!important}
+footer{background:var(--hero);color:var(--hi)}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
+footer h2{font-size:26px;margin-bottom:12px}footer p+p{margin-top:10px}
+.others{display:flex;flex-wrap:wrap;gap:0 20px}.others a{padding:10px 0}
+.chs a{display:inline-block;padding:10px 14px 10px 0}
+@media(max-width:760px){.unit,footer .in{grid-template-columns:minmax(0,1fr)}li{grid-template-columns:44px minmax(0,1fr)}.media{grid-column:1/-1!important;justify-self:start;width:100%}.media.v{width:220px}.box{border-radius:6px}#prog{margin-left:0;flex-basis:100%}.bar select{padding:0 6px}.bar select{flex:1}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>Money Explorers: a money course for ages 7 to 9</h1>
+<p>Learn what money is, how people earn it, and how to save, spend, share and protect it. Start at unit 1, do one or two videos a day, and try the small task under each one with a grown-up. 58 free YouTube lessons in 9 units, about 3.3 hours in total. Play a lesson here and the next one follows by itself. Loop repeats the same one. Tick each lesson when you finish.</p>
+
+<p id="tl"><a href="test/">Finished? Take the test</a></p>
+<nav class="steps" id="steps" aria-label="Units"></nav>
+<div class="lv" style="grid-template-columns:minmax(max-content,3fr) minmax(max-content,3fr) minmax(max-content,3fr)"><span>Basic</span><span>Intermediate</span><span>Advanced</span></div>
+</div></header>
+<div class="bar band" style="padding-block:10px"><div class="in">
+<select id="lang" aria-label="Language"></select>
+<select id="len" aria-label="Length"></select>
+<span id="prog" role="status"></span></div></div>
+<main id="main"></main>
+<section class="band" id="end"><div class="in"><h2>Finished?</h2><p>Test yourself with fill in the blanks and open questions.</p><a class="cta" href="test/">Take the test</a></div></section>
+<button type="button" id="back" hidden></button>
+<footer class="band"><div class="in">
+<div><h2>Before you rely on this</h2>
+<p>For parents: please watch with your child. The videos were chosen from their titles, descriptions and captions, not watched from start to end, and YouTube may show adverts or links to other videos.</p><p>Many videos come from other countries, so you will hear dollars and pounds, and rules about banks and taxes can differ in India. This course teaches basic ideas. It is not professional financial advice.</p>
+<p>Lesson notes are based on each video’s title and its creator’s description, not a full viewing.</p>
+<p>All lessons were free to watch on 31 December 2026. Creators can remove videos later.</p></div>
+<div><h2>Channels used</h2><p class="chs" id="chs"></p></div>
+</div></footer>
+<script>{
+const D=[{"lv": "Basic", "n": "What is money?", "d": "Where money came from, how it is made and what it looks like.", "l": [{"i": "GZ7y-yFdX9M", "t": "Who invented money?", "n": "People once swapped things instead of paying. What would you swap for a new pencil box?", "v": "Who Invented Money? | The History of Money | Barter System of Exchange | The Dr Binocs Show", "c": "Peekaboo Kidz", "s": 335, "h": "English"},
+{"i": "YNIAOt7zzmQ", "t": "From swapping to digital money", "n": "Watch how Kisna the farmer and Manoj the cobbler trade. When would swapping not work?", "v": "Evolution of money from Barter System to Digital Payment Methods", "c": "NCFE - National Centre for Financial Education", "s": 274, "h": "English"},
+{"i": "M-965Hgf-9s", "t": "Meet the Indian rupee", "n": "Ask a grown-up to show you some coins and notes. Find the ₹ sign on each one.", "v": "Understanding Indian Currency | Learn about Rupees| Coins and notes for kids | Money for kids", "c": "Kickstart learning", "s": 203, "h": "English"},
+{"i": "iJIjZOEjouQ", "t": "How is money made?", "n": "Look closely at a real note with a grown-up. Which tiny details would be hard to copy?", "v": "How is money made?", "c": "Mystery Science", "s": 338, "h": "English"},
+{"i": "pTm18offyuw", "t": "How coins are made", "n": "This one is about coins in the USA. Afterwards, draw your own coin. What picture would you put on it?", "v": "How Coins Are Made ... For Kids!", "c": "USMINT", "s": 192, "h": "English"},
+{"i": "L3Ej3wr__w0", "t": "Money in other countries", "n": "Pick three countries and find out what their money is called.", "v": "Foreign Currency for Kids | Learn How Money Works Around the World!", "c": "Money Starters", "s": 284, "h": "English"}]}, {"lv": "Basic", "n": "Needs, wants and choices", "d": "Why we cannot buy everything, and how to choose.", "l": [{"i": "FpNyTKgi1Io", "t": "Needs and wants", "n": "Write down three things you need and three things you want.", "v": "Economics for Kids: Needs and Wants", "c": "Teaching Without Frills", "s": 179, "h": "English"},
+{"i": "8X03VasFY38", "t": "Bert and Ernie go shopping", "n": "Ernie fills the cart with extra things. Which ones were not on the list?", "v": "Wants and Needs with Bert and Ernie | Financial Education", "c": "Sesame Workshop", "s": 101, "h": "English"},
+{"i": "9E2Myy58O04", "t": "Play the needs and wants game", "n": "Say your answer aloud before Robin does. Then play it with five things from your room.", "v": "Needs & Wants Game", "c": "Marbles Kids Museum", "s": 237, "h": "English"},
+{"i": "EpEA10cmQec", "t": "When there is not enough", "n": "Scarce means there is not enough for everyone. When did something run out at home or school?", "v": "Scarcity for Kids", "c": "Educating Mindfully", "s": 95, "h": "English"},
+{"i": "b7I-cWvlrTA", "t": "Cookie Monster makes a choice", "n": "He can eat, save or share his cookie. What would you do, and why?", "v": "Helping Kids Make Good Financial Choices with Cookie Monster | Financial Education", "c": "Sesame Workshop", "s": 113, "h": "English"},
+{"i": "mnZU1VmsNUY", "t": "Arjun's big choice", "n": "When you pick one thing, you give up another. With ₹50, would you pick ice cream or a drawing book?", "v": "Opportunity Cost For Kids | Arjun’s Big Choice | Financial Literacy Story In English", "c": "Raise Money Smart Kids", "s": 195, "h": "English"}]}, {"lv": "Basic", "n": "Work and earning", "d": "How people make, sell, help and get paid.", "l": [{"i": "W6rx-fxJeVs", "t": "Goods and services", "n": "A good is a thing. A service is a job done for you. Find two of each on your street.", "v": "Economics for Kids: Goods and Services", "c": "Teaching Without Frills", "s": 181, "h": "English"},
+{"i": "Psdn_oEg2Cw", "t": "Producers and consumers", "n": "Who sells and who buys? Think of one time you were a consumer this week.", "v": "Economics for Kids: Producers and Consumers", "c": "Teaching Without Frills", "s": 151, "h": "English"},
+{"i": "WmqA8Z-V7Oc", "t": "How people earn money", "n": "Ask a grown-up you know: what is your job, and what do you like about it?", "v": "How Do People Earn Money? | Jobs, Work & Money for Kids || US kids Learn", "c": "US Kids Learn", "s": 448, "h": "English"},
+{"i": "HmvgOz86M_s", "t": "It's got to be earned", "n": "Zul wants a toy car. Listen for how he plans to get it.", "v": "Cha-Ching: It's Got to be Earned", "c": "Prudential plc", "s": 180, "h": "English"},
+{"i": "AWAsBBslplk", "t": "Elmo learns to earn", "n": "With a grown-up, choose one extra job at home you could do this week.", "v": "Elmo learns how to earn money (S2.E3)", "c": "Takalani Sesame", "s": 199, "h": "English"}]}, {"lv": "Intermediate", "n": "Saving", "d": "Keeping some money for later, and why waiting helps.", "l": [{"i": "oqgtFqd8nHo", "t": "Elmo's three jars", "n": "Make your own three jars: spend, save and share. Decorate the labels.", "v": "Elmo’s Spend, Share, and Save Jars | Financial Education", "c": "Sesame Workshop", "s": 130, "h": "English"},
+{"i": "vIcGpUVrYnU", "t": "The story of the piggy bank", "n": "Why is it shaped like a pig? Tell the story to someone at dinner.", "v": "The Story of the Piggy Bank", "c": "Smart Money Sketches for Kids", "s": 165, "h": "English"},
+{"i": "yD6iVjViT4Y", "t": "Earn, save, spend and donate", "n": "This song names four things to do with money. Can you remember all four?", "v": "Cha-Ching: Earn, Save, Spend and Donate", "c": "Prudential plc", "s": 180, "h": "English"},
+{"i": "v-mlEQ7KW5Q", "t": "Set a savings goal", "n": "Pick one thing you want. How much does it cost, and how many weeks would it take to save?", "v": "Savings Goals for Kids | What are Savings goals? |Financial education for kids | Teaching money kids", "c": "LearningMole", "s": 202, "h": "English"},
+{"i": "ZWEf7SHeBtM", "t": "Save it or spend it?", "n": "Saving is called a gift to your future self here. What gift would you like to give yourself?", "v": "Save It Or Spend It? | Piggy Bank Power! | Financial Literacy For Kids | Kids Cartoon | EMoMee", "c": "EMoMee™ – Cartoons That Build Life Skills", "s": 553, "h": "English"},
+{"i": "igUKUJB-txk", "t": "Saving for a big dream", "n": "Each band member has a dream. Draw yours and stick it on your save jar.", "v": "Cha-Ching: Saving for Success", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "aunt95ZVml4", "t": "Money just in case", "n": "Charity gets a flat tyre. What surprise costs could your family have?", "v": "Episode 6: Cha-Ching: Just in Case", "c": "Cha-Ching Videos", "s": 180, "h": "English"}]}, {"lv": "Intermediate", "n": "Planning and smart spending", "d": "Make a plan, compare prices and spot shop tricks.", "l": [{"i": "WRcgRimBac8", "t": "What is a budget?", "n": "The video splits money into save, spend and share. Try its plan with ₹100.", "v": "Budgeting for Kids", "c": "MoneyMoments", "s": 176, "h": "English"},
+{"i": "CtBN2ZcgmV4", "t": "Sort money into jars", "n": "Say which jar each thing goes in before the answer comes.", "v": "Budgeting Basics for Kids | Learn How to Plan, Save & Spend Money | Baby Mogul", "c": "Baby Mogul", "s": 195, "h": "English"},
+{"i": "d9atAXEDCh4", "t": "The band makes a budget", "n": "What happens when the band spends too much on its tour?", "v": "Cha-Ching Season 2: Back to the Budget", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "Xls83L0hWyk", "t": "Spend your money wisely", "n": "On your next shopping trip, compare the price of one thing in two shops.", "v": "Cha-Ching: Spend Your Money Wisely My Friend", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "bVIfkNRhc-w", "t": "A big waste of money", "n": "The band buys things they do not use. Have you ever done that? What would you do next time?", "v": "Cha-Ching Season 3: Big Big Waste of Money", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "szaZ4pDirf8", "t": "Is it good value?", "n": "The cheapest one is not always the best one. Compare two pencils: price, and how long they last.", "v": "What’s good value? How to compare price, quality & deals", "c": "GoHenry", "s": 101, "h": "English"},
+{"i": "I3fFAT6fty4", "t": "Tricks shops use", "n": "Be a detective. Find one treat placed at a child's eye level in a shop.", "v": "Why Is Candy Always by the Checkout? | Smart Shopping for Kids", "c": "StarNest Academy", "s": 207, "h": "English"},
+{"i": "NEsGX1ck2F4", "t": "How adverts work", "n": "Pick one advert. What does it want you to do? What does it leave out?", "v": "RUFF RUFFMAN | Say? Cheese! How Ads Work | PBS KIDS", "c": "PBS KIDS", "s": 224, "h": "English"}]}, {"lv": "Intermediate", "n": "Banks and invisible money", "d": "Banks, cash machines, cards and interest.", "l": [{"i": "yW75HfI4jMw", "t": "What is a bank?", "n": "Timmy goes on a bank adventure. Name two things a bank does.", "v": "What’s A BANK? |Teaching Kids About MONEY Is EASY | Finance Literacy for Kids | Animated Story", "c": "Penny Patrol", "s": 182, "h": "English"},
+{"i": "gUsxMIVhRzQ", "t": "Cash machines are not magic", "n": "Where does the money in the machine come from? What must you keep secret?", "v": "Episode 21 - Cash Machines ATM - Money Explained for Kids | Nia & Hari Teach You | Smart Kids Money", "c": "Smart Kids Money", "s": 342, "h": "English"},
+{"i": "ukn4OHmq4pw", "t": "Cash and digital money", "n": "Count how many times your family pays without cash in one day. Always ask before you tap.", "v": "Cash vs Digital Money for Kids | How Cards & Digital Payments Work | Baby Mogul", "c": "Baby Mogul", "s": 155, "h": "English"},
+{"i": "FbjlEp_sII8", "t": "Three kinds of cards", "n": "Gift, debit and credit cards work differently. Explain one of them to a grown-up.", "v": "Teaching Debit Card, Credit Card and Gift Card Basics for Kids", "c": "MoneyMoments", "s": 187, "h": "English"},
+{"i": "s1OUCDul9fA", "t": "Money you cannot see", "n": "The band plans a party. Why did they spend more than they thought?", "v": "Cha-Ching Season 2: Invisible Money", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "qxltazxfaSk", "t": "How interest adds up", "n": "Interest is a little extra from the bank. It is harder than the others, so watch it twice if you like.", "v": "Compound Interest Explained for Kids", "c": "MoneyMoments", "s": 148, "h": "English"}]}, {"lv": "Advanced", "n": "Borrowing and giving", "d": "Paying back what you borrow, and helping others.", "l": [{"i": "bMB4TTK6Vdo", "t": "Borrowing and lending", "n": "When is it fine to lend a friend money? When is it better to say no?", "v": "Borrowing and Lending Money - 2nd Grade", "c": "Underwater Math", "s": 119, "h": "English"},
+{"i": "2TWz2JBxQrA", "t": "Tommy the cat takes a loan", "n": "Tommy wants a bicycle. What does he promise Grandpa?", "v": "Loans for Kids: Borrowing Money Explained Simply! Financial Literacy", "c": "Kids_Finance_English", "s": 133, "h": "English"},
+{"i": "ecQGjUoS4lo", "t": "Paying back a little extra", "n": "Work it out: how much was borrowed, and how much was paid back?", "v": "What Happens When You Borrow Money? | Debt for Kids | Baby Mogul", "c": "Baby Mogul", "s": 213, "h": "English"},
+{"i": "c9VFbAJRSv0", "t": "Borrow or save?", "n": "Frankie wants a game console. Which way costs less in the end?", "v": "Financial Literacy—Borrowing vs. Saving | Learn the difference to help you choose", "c": "Learn Bright", "s": 348, "h": "English"},
+{"i": "OQIKGUaXlRo", "t": "What is a charity?", "n": "You can give things and time too. Choose one toy or book you could give away.", "v": "Charitable Giving for Kids | How to be Charitable | National Give Something Away Day | Twinkl USA", "c": "Twinkl Teaching Resources - United States", "s": 190, "h": "English"},
+{"i": "mUg-MovCClA", "t": "The joy of giving", "n": "Listen for ways to help that need no money at all.", "v": "Cha-Ching: Charity", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "zCE2jiKUM80", "t": "Why giving feels good", "n": "If you had ₹100 to give, who would you help? Tell someone why.", "v": "Giving to charity: why giving helps others and feels good", "c": "GoHenry", "s": 86, "h": "English"}]}, {"lv": "Advanced", "n": "Business and prices", "d": "Start a small business and learn why prices change.", "l": [{"i": "iFdHKU7_vRs", "t": "What is an entrepreneur?", "n": "Justin turns ideas into work. Write down one problem you could solve for people.", "v": "Cha-Ching: Entrepreneur", "c": "Cha-Ching Videos", "s": 180, "h": "English"},
+{"i": "HV_KZg0ZQFw", "t": "Penny's lemonade stand", "n": "Penny spends money before she makes any. List what you would need to buy for a nimbu pani stall.", "v": "Penny’s Lemonade Stand!| Learn Cost vs Profit for Kids| Animated Money Story | Financial Literacy.", "c": "Money Buddies", "s": 120, "h": "English"},
+{"i": "NkcNjV6BWng", "t": "A team starts a business", "n": "Things go wrong at first. How does the team fix them?", "v": "Teach Kids About Money: Starting a Small Business | Learn 2 Earn", "c": "Learn 2 Earn Kids", "s": 209, "h": "English"},
+{"i": "pnJu0yNiIV8", "t": "Supply and demand", "n": "What happens to the price when many people want something and there is only a little of it?", "v": "All About Supply and Demand? (Facts for Kids)", "c": "Hey! Guess What", "s": 233, "h": "English"},
+{"i": "J8MVVOjqhN4", "t": "Why ice cream sold out", "n": "Think of something that costs more at some times of the year, like mangoes.", "v": "Supply and Demand - Learn How Goods and Services Work", "c": "Miacademy & MiaPrep Learning Channel", "s": 268, "h": "English"},
+{"i": "0k2lZek-TYo", "t": "Why prices go up", "n": "Ask a grandparent what a chocolate or a bus ticket cost when they were small.", "v": "Inflation explained with a chocolate bar | CBC Kids News", "c": "CBC Kids News", "s": 226, "h": "English"}]}, {"lv": "Advanced", "n": "Grow it and keep it safe", "d": "Taxes, investing, risk and online tricks.", "l": [{"i": "6Vtq2XmUeWY", "t": "What are taxes for?", "n": "On your way to school, count the things that everybody shares, like roads and parks.", "v": "What are Taxes? Easy Guide for Kids!!", "c": "Money Starters", "s": 162, "h": "English"},
+{"i": "QMttUAxlH2Q", "t": "What is investing?", "n": "Investing is compared to planting. But remember: some seeds do not grow, and money can be lost too.", "v": "What Is Investing? | Investing for Kids Explained | Fun Money Skills for Kids", "c": "BrightCHAMPS", "s": 96, "h": "English"},
+{"i": "3ij4EYNRZ3k", "t": "Own a piece of a business", "n": "Emma's friends help her pay for a stall. What do they get, and what happens when it rains?", "v": "The Lemonade Stand | What Is a Stock? (Investing for Kids)", "c": "The Smart Kids Club", "s": 191, "h": "English"},
+{"i": "jBfqlsz6mAo", "t": "Saving or investing?", "n": "Listen for the word risk. Which one can lose money?", "v": "CashVille Kidz Episode 22: Saving vs Investing", "c": "CashVilleKidz", "s": 428, "h": "English"},
+{"i": "b8wd0JKhN7E", "t": "Spot an online trick", "n": "A game offers free coins. Find the clues that it is a trick.", "v": "Can You Spot an Online Scam? | Internet Safety for Kids", "c": "Hackademy", "s": 169, "h": "English"},
+{"i": "HyKmv-om58E", "t": "Chloe's game account", "n": "Chloe tells what happened after she shared her password. Who helped her?", "v": "FYI: Kids targeted in online gaming scams", "c": "Sky News", "s": 175, "h": "English"},
+{"i": "_M3NDN8jqk0", "t": "Myra and the phone call", "n": "A stranger calls about money. Make a family rule: never share an OTP, and always ask a grown-up first.", "v": "Online Money Scam Story for Kids | OTP Fraud Awareness | Moral Story | Cyber Crime Awareness", "c": "Magical Myra & Family", "s": 352, "h": "Hindi"}]}];
+const C={"Peekaboo Kidz": "https://www.youtube.com/@Peekaboo_Kidz", "NCFE - National Centre for Financial Education": "https://www.youtube.com/@ncfeindia", "Kickstart learning": "https://www.youtube.com/@Kickstart_learning", "Mystery Science": "https://www.youtube.com/@MysterySci", "USMINT": "https://www.youtube.com/@USMINT", "Money Starters": "https://www.youtube.com/@Moneystartrs", "Teaching Without Frills": "https://www.youtube.com/@TeachingWithoutFrills", "Sesame Workshop": "https://www.youtube.com/@SesameWorkshop", "Marbles Kids Museum": "https://www.youtube.com/@MarblesKidsMuseum", "Educating Mindfully": "https://www.youtube.com/@sarahlarafa", "Raise Money Smart Kids": "https://www.youtube.com/@RaiseMoneySmartKids", "US Kids Learn": "https://www.youtube.com/@USKidsLearn", "Prudential plc": "https://www.youtube.com/@PrudentialplcGHO", "Takalani Sesame": "https://www.youtube.com/@TakalaniSesame", "Smart Money Sketches for Kids": "https://www.youtube.com/@SmartMoneySketchesforKids", "LearningMole": "https://www.youtube.com/@LearningMole", "EMoMee™ – Cartoons That Build Life Skills": "https://www.youtube.com/@EMoMee", "Cha-Ching Videos": "https://www.youtube.com/@ChaChingVideos", "MoneyMoments": "https://www.youtube.com/@MoneyMoments", "Baby Mogul": "https://www.youtube.com/@TheBabyMogul", "GoHenry": "https://www.youtube.com/@gohenry_", "StarNest Academy": "https://www.youtube.com/@StarnestacademyFinanceForKids", "PBS KIDS": "https://www.youtube.com/@PBSKIDS", "Penny Patrol": "https://www.youtube.com/@PennyPatrol", "Smart Kids Money": "https://www.youtube.com/@smartkidsmoney", "Underwater Math": "https://www.youtube.com/@everychildgrows", "Kids_Finance_English": "https://www.youtube.com/@kids_finance_english", "Learn Bright": "https://www.youtube.com/@LearnBright", "Twinkl Teaching Resources - United States": "https://www.youtube.com/@twinklusa", "Money Buddies": "https://www.youtube.com/@MoneyBuddies2026", "Learn 2 Earn Kids": "https://www.youtube.com/@Learn2EarnKids", "Hey! Guess What": "https://www.youtube.com/@Factsforkids", "Miacademy & MiaPrep Learning Channel": "https://www.youtube.com/@MiaLearningChannelK-12", "CBC Kids News": "https://www.youtube.com/@CBCKidsNews", "BrightCHAMPS": "https://www.youtube.com/@BrightCHAMPS", "The Smart Kids Club": "https://www.youtube.com/@TheSmartKidsClub", "CashVilleKidz": "https://www.youtube.com/@CashVilleKidz", "Hackademy": "https://www.youtube.com/@hackademy-security", "Sky News": "https://www.youtube.com/@SkyNews", "Magical Myra & Family": "https://www.youtube.com/@themagicalmyra"};
+const $=i=>document.getElementById(i),K="money-explorers-watched";
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let W=new Set();try{W=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch{}
+const T=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const all=D.flatMap(m=>m.l);
+const P={}; // vertical videos; 1 = has its own tall picture
+const still=(i,t)=>`<img src="https://i.ytimg.com/vi/${i}/${P[i]?'oardefault':'hqdefault'}.jpg" alt="" loading="lazy"><button type="button" class="play" aria-label="Play: ${e(t)}"><i></i><b>${T(all.find(x=>x.i===i).s)}</b></button>`;
+// WhatsApp message: topic, the video, and a link to this lesson.
+const wa=x=>'https://wa.me/?text='+encodeURIComponent(`${x.t}\n${x.i in P?'https://www.youtube.com/shorts/':'https://youtu.be/'}${x.i}\n\nLesson from “${document.title}”:\n${location.origin+location.pathname}#lesson-${x.i}`);
+$('steps').innerHTML=D.map((m,i)=>`<a href="#unit-${i+1}" style="height:${44+i*15}px" title="${e(m.n)}" aria-label="Unit ${i+1}: ${e(m.n)}">${i+1}</a>`).join('');
+$('main').innerHTML=D.map((m,i)=>`<section class="band" id="unit-${i+1}"><div class="in unit"><div><span class="tag">${m.lv}</span><h2>${i+1}. ${e(m.n)}</h2><p>${e(m.d)}</p></div><ol>${m.l.map(x=>`<li data-h="${e(x.h)}" data-s="${x.s}"><label><input type="checkbox" id="w-${x.i}" value="${x.i}" aria-label="Watched: ${e(x.t)}"${W.has(x.i)?' checked':''}></label><div><h3>${e(x.t)}</h3><p class="note">${e(x.n)}</p><p class="meta">“${e(x.v)}” by ${e(x.c)}. ${T(x.s)}, ${e(x.h)}. <a href="https://www.youtube.com/watch?v=${x.i}" target="_blank" rel="noopener">Open on YouTube</a></p></div><div class="media${x.i in P?' v':''}" data-v="${x.i}" data-t="${e(x.t)}"><div class="box">${still(x.i,x.t)}</div><div class="ctl"><button type="button" class="rep">↺ Replay</button><button type="button" class="loop" aria-pressed="false" title="Repeat this video with sound">🔁 Loop</button><a class="wa" target="_blank" rel="noopener" aria-label="Share on WhatsApp: ${e(x.t)}" href="${e(wa(x))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700 1.800 2.800 4.400 3.900c1.600.7 2.300.700 3.100.600.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg>WhatsApp</a></div></div></li>`).join('')}</ol></div></section>`).join('');
+$('chs').innerHTML=Object.entries(C).map(([n,h])=>`<a href="${e(h)}" target="_blank" rel="noopener">${e(n)}</a>`).join('');
+const prog=()=>{$('prog').textContent=`${all.filter(x=>W.has(x.i)).length} of ${all.length} watched`;D.forEach((m,i)=>$('steps').children[i].classList.toggle('done',m.l.every(x=>W.has(x.i))))};
+$('main').addEventListener('change',v=>{const b=v.target;b.checked?W.add(b.value):W.delete(b.value);try{localStorage.setItem(K,JSON.stringify([...W]))}catch{}prog()});
+// Filters fit the lessons on the page, and hide when there is nothing to choose.
+const LG=[...new Set(all.map(x=>x.h))].sort(),CUT=all.every(x=>x.s<=180)?60:180,MIN=CUT/60+(CUT>60?' minutes':' minute');
+$('lang').innerHTML='<option value="">All languages</option>'+LG.map(l=>`<option>${e(l)}</option>`).join('');$('lang').hidden=LG.length<2;
+$('len').innerHTML=`<option value="">Any length</option><option value="s">${MIN} or less</option><option value="l">Over ${MIN}</option>`;$('len').hidden=all.every(x=>x.s<=CUT)||all.every(x=>x.s>CUT);
+const filt=()=>{const a=$('lang').value,b=$('len').value;document.querySelectorAll('main section').forEach(s=>{let n=0;s.querySelectorAll('li').forEach(l=>{const ok=(!a||l.dataset.h===a)&&(!b||(b==='s')===(+l.dataset.s<=CUT));l.hidden=!ok;n+=ok});s.hidden=!n});if(now?.m.closest('[hidden]'))stop()};
+// One player at a time. Replay starts again from 0; Loop repeats the whole video with sound.
+const Y='https://www.youtube-nocookie.com';
+let now=null; // {m: media element, f: iframe, loop, last, hi}
+const say=o=>now.f.contentWindow?.postMessage(JSON.stringify(o),Y),cmd=(func,args=[])=>say({event:'command',func,args});
+const paint=()=>document.querySelectorAll('.loop').forEach(b=>{const y=!!now&&now.loop&&now.m.contains(b);b.setAttribute('aria-pressed',y);b.textContent=y?'🔁 Loop on':'🔁 Loop'});
+// Button that returns to the playing video once it is scrolled out of view.
+const back=$('back'),eye=new IntersectionObserver(a=>{const x=a.at(-1);if(!now||x.target!==now.m)return;now.seen=x.isIntersecting;back.hidden=now.seen;back.textContent=`${x.boundingClientRect.top<0?'↑':'↓'} Back to video: ${now.m.dataset.t}`},{rootMargin:'-80px 0px -40px'});
+back.onclick=()=>{if(!now)return;now.m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});now.f.focus({preventScroll:true})};
+const stop=()=>{if(!now)return;eye.disconnect();back.hidden=true;clearInterval(now.hi);now.m.closest('li').classList.remove('on');now.m.querySelector('.box').innerHTML=still(now.m.dataset.v,now.m.dataset.t);now=null;paint()};
+const play=(m,loop,follow=true)=>{stop();const f=document.createElement('iframe');
+f.title=m.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+f.src=`${Y}/embed/${m.dataset.v}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+now={m,f,loop,last:0,heard:false,seen:true};const me=now;
+f.addEventListener('load',()=>{let n=0;clearInterval(me.hi);me.hi=setInterval(()=>{if(now!==me||me.heard||++n>40)return clearInterval(me.hi);say({event:'listening',id:me.m.dataset.v,channel:'widget'})},250)});
+m.querySelector('.box').replaceChildren(f);m.closest('li').classList.add('on');paint();if(follow){f.focus({preventScroll:true});m.scrollIntoView({block:'nearest'})}eye.observe(m)};
+// When a video ends, play the next one that the filters show. Only scroll to it if the viewer was still at the old one.
+const next=()=>{const a=[...document.querySelectorAll('li:not([hidden]) .media')].filter(m=>!m.closest('[hidden]')),m=a[a.indexOf(now.m)+1];if(m)play(m,false,now.seen)};
+const again=()=>{now.last=Date.now();cmd('seekTo',[0,true]);cmd('playVideo')};
+addEventListener('message',v=>{if(!now||v.origin!==Y||v.source!==now.f.contentWindow)return;let d;try{d=JSON.parse(v.data)}catch{return}
+now.heard=true;if(d.info?.playerState===0){if(!now.loop)next();else if(Date.now()-now.last>1200)again()}});
+$('main').addEventListener('click',v=>{const b=v.target.closest('.play,.rep,.loop');if(!b)return;const m=b.closest('.media'),mine=now?.m===m;
+if(b.matches('.play'))play(m,false);
+else if(b.matches('.rep'))mine&&now.heard?again():play(m,mine&&now.loop);
+else if(!mine)play(m,true);else{now.loop=!now.loop;paint()}});
+$('lang').onchange=$('len').onchange=filt;prog();
+// Links to one lesson (from the test page, or shared in WhatsApp): clear the filters, then go to it.
+const jump=()=>{const t=/^#(lesson-|unit-)/.test(location.hash)&&$(location.hash.slice(1).replace('lesson-','w-'));if(!t)return;if(t.closest('[hidden]')){$('lang').value=$('len').value='';filt()}(t.closest('li')||t).scrollIntoView({block:'start'})};
+addEventListener('hashchange',jump);
+jump();addEventListener('load',jump);
+}</script></body></html>
